@@ -25,7 +25,7 @@
 
 本主题源代码位于 `theme` 分支。
 
-**交互音效**随主题一起安装。请保留 `themes/endspace/interface.wav`，重新构建站点后即可使用，无需向 `public` 复制文件。点击、展开、收起和菜单切换音效默认开启，访客可通过右下角的扬声器按钮静音。要为全站关闭音效，请在主题的 `config.js` 中设置 `ENDSPACE_INTERACTION_SOUNDS: false`。此设置不影响音乐播放器。
+**交互音效**随主题一起安装。点击、展开、收起和菜单切换音效默认开启，访客可通过右下角的扬声器按钮静音。要为全站关闭音效，请在主题的 `config.js` 中设置 `ENDSPACE_INTERACTION_SOUNDS: false`。此设置不影响音乐播放器。
 
 1.  **下载主题**：请下载本仓库 `theme` 分支的所有文件。
 2.  **安装**：将下载的文件放置于 NotionNext 项目的 `themes` 文件夹下，并重命名为 `endspace`（即路径应为 `themes/endspace`）。

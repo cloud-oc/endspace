@@ -25,7 +25,7 @@
 
 The source code for this theme is located in the `theme` branch.
 
-**Interaction sounds** ship with the theme. Keep `themes/endspace/interface.wav` in place and rebuild your site. No files need to be copied to `public`. Click, open, close and menu sounds are enabled by default. Visitors can mute them using the speaker button in the bottom right. To disable them site-wide, set `ENDSPACE_INTERACTION_SOUNDS: false` in the theme’s `config.js`. This leaves the music player unchanged.
+**Interaction sounds** ship with the theme. Click, open, close and menu sounds are enabled by default. Visitors can mute them using the speaker button in the bottom right. To disable them site-wide, set `ENDSPACE_INTERACTION_SOUNDS: false` in the theme’s `config.js`. This leaves the music player unchanged.
 
 1.  **Download Theme**: Please download all files from the `theme` branch of this repository.
 2.  **Install**: Place the downloaded files into the `themes` folder of your NotionNext project and rename the folder to `endspace` (so the path should be `themes/endspace`).
