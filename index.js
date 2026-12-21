@@ -20,6 +20,9 @@ import { PostMeta } from './components/PostMeta'
 import SearchInput from './components/SearchInput'
 import { SideBar } from './components/SideBar'
 import { SideNav } from './components/SideNav'
+import CursorEffects from './components/CursorEffects'
+import InteractionSounds from './components/InteractionSounds'
+import { EndspaceAudio } from './components/EndspaceAudio'
 import TitleBar from './components/TitleBar'
 import LoadingCover from './components/LoadingCover'
 import MobileNav from './components/MobileNav'
@@ -40,7 +43,6 @@ import { IconLoader2 } from '@tabler/icons-react'
 const LayoutBase = (props) => {
   const { children, post } = props
   const { onLoading, fullWidth, locale } = useGlobal()
-  const toc = post?.toc
 
   // Article detail page vertical layout
   const LAYOUT_VERTICAL =
@@ -66,11 +68,12 @@ const LayoutBase = (props) => {
   }, [])
 
   return (
-    <div
+    <InteractionSounds
       id="theme-endspace"
       className={`${siteConfig('FONT_STYLE')} min-h-screen relative`}
     >
       <Style />
+      <CursorEffects />
 
       {/* Nest: mount point for public/js/nest.js (reads zIndex/opacity/color/count attributes) */}
       {siteConfig('NEST') && (
@@ -92,11 +95,10 @@ const LayoutBase = (props) => {
       {/* Loading animation */}
       {LOADING_COVER && <LoadingCover />}
 
-      {/* Left vertical navigation (desktop) */}
-      <SideNav {...props} />
-
-      {/* Mobile bottom navigation */}
-      <MobileNav {...props} />
+      <EndspaceAudio>
+        <SideNav {...props} />
+        <MobileNav {...props} />
+      </EndspaceAudio>
 
       {/* Main content area - using flex layout for sticky footer */}
       <div className="md:ml-[5rem] flex flex-col min-h-screen">
@@ -144,9 +146,9 @@ const LayoutBase = (props) => {
         {!fullWidth && <Footer />}
 
         {/* Floating Controls (Unified) */}
-        <FloatingControls toc={toc} {...props} />
+        {(!post || props.postUnlockUnavailable) && <FloatingControls {...props} post={undefined} />}
       </div>
-    </div>
+    </InteractionSounds>
   )
 }
 
@@ -189,6 +191,8 @@ const LayoutSlug = (props) => {
   const waiting404 = siteConfig('POST_WAITING_TIME_FOR_404') * 1000
 
   useEffect(() => {
+    // Locked articles intentionally omit #article-wrapper while awaiting a password.
+    if (lock) return
     // Important: Store timeout ID and clean up on unmount to prevent
     // 404 redirects when user navigates away quickly
     const timeoutId = setTimeout(() => {
@@ -202,7 +206,7 @@ const LayoutSlug = (props) => {
     
     // Cleanup: cancel timeout when component unmounts or router changes
     return () => clearTimeout(timeoutId)
-  }, [router])
+  }, [router, lock, post?.id, waiting404])
 
   return (
     <>
@@ -242,6 +246,8 @@ const LayoutSlug = (props) => {
           </div>
         )
       )}
+      {/* Only the slug route receives the live post and lock state after unlocking. */}
+      {post && <FloatingControls key={`${post.id}:${Boolean(lock)}`} {...props} toc={lock ? undefined : post.toc} />}
     </>
   )
 }
