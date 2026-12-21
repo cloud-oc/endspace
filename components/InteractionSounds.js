@@ -1,6 +1,7 @@
 import { createContext, useEffect, useRef, useState } from 'react'
 import { siteConfig } from '@/lib/config'
 import CONFIG from '../config'
+import { recordingUrl } from './recordingUrl'
 
 export const SoundContext = createContext(null)
 const preferenceKey = 'endspace:interaction-sounds'
@@ -15,7 +16,7 @@ const cues = {
 
 async function fetchRecording() {
   try {
-    const response = await fetch('/audio/endspace/interface.wav')
+    const response = await fetch(recordingUrl())
     if (response.ok) return await response.arrayBuffer()
   } catch {
     // A missing recording should leave the controls usable offline.
