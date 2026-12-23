@@ -14,7 +14,7 @@ export const BlogPostCard = ({ post, showSummary = true }) => {
 
   return (
     <SmartLink href={`/${post.slug}`}>
-      <article className={`endspace-frame group mb-6 flex flex-col overflow-hidden relative transition-all duration-300`}>
+      <article className={`endspace-frame after:hidden group mb-6 flex flex-col overflow-hidden relative transition-all duration-300`}>
         
         {/* Cover Image - Top (Full Width) */}
         {hasCover && (
@@ -24,8 +24,6 @@ export const BlogPostCard = ({ post, showSummary = true }) => {
               alt={post.title}
               className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
             />
-            {/* Minimalist marker overlay */}
-            <div className="absolute top-3 right-3 w-2 h-2 bg-[var(--endspace-accent-yellow)] opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
         )}
 
